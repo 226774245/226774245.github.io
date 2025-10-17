@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>相信自己</title>
+    <style>
+        /* 模拟窗口的样式 */
+        .popup {
+            position: fixed; /* 固定定位，实现“窗口”效果 */
+            width: 220px;
+            height: 100px;
+            background-color: pink;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "楷体", serif;
+            font-size: 18px;
+            color: #333;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer; /* 鼠标悬浮显示指针，提示可点击 */
+            transition: transform 0.2s; /* 增加hover动画，更生动 */
+        }
+        .popup:hover {
+            transform: scale(1.05); /* 鼠标悬浮时轻微放大 */
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 随机生成位置和文字的函数
+        function createPopup() {
+            // 错误修正："愿你去飞"后缺少英文逗号，导致数组元素拼接错误
+            const texts = ["小婷不要熬夜","小婷天天开心","谢谢你","愿你去飞","小婷好好吃饭","世界很大开心第一","小婷岁岁无虞","小婷昭昭如愿","相遇即幸","小婷睡个好觉","小婷好运常在"];
+            const text = texts[Math.floor(Math.random() * texts.length)];
+            
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const left = Math.floor(Math.random() * (width - 220)); // 避免超出屏幕
+            const top = Math.floor(Math.random() * (height - 100));
+            
+            const popup = document.createElement("div");
+            popup.className = "popup";
+            popup.textContent = text;
+            popup.style.left = `${left}px`;
+            popup.style.top = `${top}px`;
+            
+            // 新增：点击“窗口”可删除，避免页面堆积
+            popup.onclick = function() {
+                document.body.removeChild(popup);
+            };
+            
+            document.body.appendChild(popup);
+        }
+
+        // 生成200个“窗口”，每次间隔20ms
+        for (let i = 0; i < 100; i++) {
+            setTimeout(createPopup, i * 100);
+        }
+    </script>
+</body>
+</html>
